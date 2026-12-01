@@ -313,7 +313,7 @@ function Workspace({ theme }) {
     <div className={`app-shell ${theme === 'dark' ? 'theme-dark' : ''}`}>
       <Sidebar activePage={activePage} onNavigate={navigate} adminName={user.name} adminEmail={user.email} onLogout={signOut} />
       <main className="main-content">
-        <Topbar activeTitle={pageTitle} search={search} onSearchChange={searchEmployees} onNotifications={() => navigate('leave')} onLogout={signOut} />
+        <Topbar search={search} onSearchChange={searchEmployees} onLogout={signOut} />
         <div className="page-content">
           <PageHeading title={pageTitle} subtitle={pageSubtitle} showAction={false} />
           <Routes>

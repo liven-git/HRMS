@@ -8,6 +8,29 @@ export function createSeedData() {
     { id: 'EMP-1004', name: 'Demi Wilkinson', role: 'People Operations', department: 'Human Resources', email: 'demi@company.com', status: 'Active', joined: '2020-09-14', salary: 78000, phone: '+1 (415) 555-0104', location: 'New York', leaveBalance: 12 },
     { id: 'EMP-1005', name: 'Candice Wu', role: 'Marketing Manager', department: 'Marketing', email: 'candice@company.com', status: 'Active', joined: '2022-02-03', salary: 105000, phone: '+1 (415) 555-0105', location: 'New York', leaveBalance: 16 },
   ]
+  const firstNames = ['Avery', 'Bailey', 'Cameron', 'Dakota', 'Elliot', 'Finley', 'Gray', 'Harper', 'Indigo', 'Jamie', 'Kai', 'Logan', 'Morgan', 'Noel', 'Parker', 'Quinn', 'Riley', 'Sage', 'Taylor', 'Val'];
+  const lastNames = ['Adams', 'Brooks', 'Carter', 'Diaz', 'Ellis', 'Foster', 'Green', 'Hayes', 'Irwin', 'James', 'Kim', 'Lewis', 'Miller', 'Nguyen', 'Owens', 'Patel', 'Reed', 'Shah', 'Turner', 'Vega', 'Walker', 'Xu', 'Young', 'Zhang', 'Bennett'];
+  const roles = ['Product Designer', 'Software Engineer', 'People Specialist', 'Marketing Coordinator', 'Data Analyst', 'Project Manager']
+  const departmentsList = ['Design', 'Engineering', 'Human Resources', 'Marketing']
+  const locations = ['San Francisco', 'New York', 'Remote', 'Chicago']
+  const additionalEmployees = Array.from({ length: 500 }, (_, index) => {
+    const employeeNumber = index + 1006
+    const joinedDate = new Date(Date.UTC(2020 + (index % 6), index % 12, (index % 28) + 1)).toISOString().slice(0, 10)
+    return {
+      id: `EMP-${employeeNumber}`,
+      name: `${firstNames[index % firstNames.length]} ${lastNames[Math.floor(index / firstNames.length)]}`,
+      role: roles[index % roles.length],
+      department: departmentsList[index % departmentsList.length],
+      email: `employee${employeeNumber}@company.com`,
+      status: 'Active',
+      joined: joinedDate,
+      salary: 52000 + (index % 12) * 5000,
+      phone: `+1 (555) 010-${String(index + 1).padStart(4, '0')}`,
+      location: locations[index % locations.length],
+      leaveBalance: 12 + (index % 9),
+    }
+  })
+  employees.push(...additionalEmployees)
   const today = localDate()
   const departments = [
     { id: createId(), name: 'Design', manager: 'Olivia Rhye', description: 'Product and brand design' },
